@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message for You</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font setup */
+        :root {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Text shadow for a cute, lifted effect */
+        .cute-text-shadow {
+            text-shadow: 2px 2px 6px rgba(147, 197, 253, 0.6); /* Soft blue shadow */
+        }
+        /* New background with repeating text pattern - now layered and tight */
+        .sayang-pattern-background {
+            background-color: #E0F2FE; /* Very light blue base */
+            /* Layered background images (3 SVG tiles) for depth and variation */
+            background-image: 
+                /* Tile 1: Front Layer (Slightly darker, higher opacity) */
+                url("data:image/svg+xml;charset=utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='45'><text x='10' y='35' font-family='sans-serif' font-size='32' fill='%2360A5FA' opacity='0.5'>happy national girlfriend!!! for my cameen</text></svg>"),
+                /* Tile 2: Middle Layer (Medium tone, medium opacity) */
+                url("data:image/svg+xml;charset=utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='45'><text x='10' y='35' font-family='sans-serif' font-size='32' fill='%2393C5FD' opacity='0.3'>happy national girlfriend!!! for my cameen</text></svg>"),
+                /* Tile 3: Back Layer (Lighter tone, lowest opacity) */
+                url("data:image/svg+xml;charset=utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='45'><text x='10' y='35' font-family='sans-serif' font-size='32' fill='%23BFDBFE' opacity='0.2'>happy national girlfriend!!! for my cameen</text></svg>");
+            
+            /* Apply slight offsets to each layer to create the layered/depth effect */
+            background-position: 0 0, 5px 5px, 10px 10px;
+            
+            /* Ensure the background covers the whole screen and repeats */
+            background-repeat: repeat;
+            background-size: 600px 45px;
+        }
+        /* Style for the exploding emoji particles */
+        .emoji-particle {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none; /* Ignore mouse events */
+            user-select: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 2s ease-out; /* Define the explosion/float animation */
+        }
+        /* Added transition for the denial button to move smoothly */
+        #deny-button {
+            transition: left 0.5s ease-out, top 0.5s ease-out, background-color 0.2s, transform 0.3s, box-shadow 0.3s;
+        }
+        
+        /* --- CUSTOM ANIMATIONS --- */
+        
+        /* Floating Animation for the Main Card */
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        /* Pulsing Animation for the Correct Button */
+        @keyframes pulse-focus {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); } 
+        }
+
+        /* Apply animations to elements */
+        #main-card {
+            animation: float 5s ease-in-out infinite; /* Slower, gentler float */
+        }
+        #compliment-button {
+            animation: pulse-focus 1.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="sayang-pattern-background min-h-screen flex items-center justify-center p-4 overflow-hidden"> <!-- Applied new class -->
+
+    <!-- Main Content Container -->
+    <div id="main-card" class="w-full max-w-lg bg-white shadow-2xl rounded-3xl p-6 sm:p-10 text-center transform transition duration-500 hover:scale-[1.02]">
+
+        <!-- Header and Personalized Title -->
+        <header class="mb-8">
+            <h1 class="text-5xl sm:text-6xl font-extrabold text-blue-700 mb-2 tracking-tight cute-text-shadow">
+                Happy National Girlfriend Day!!! 💖
+            </h1>
+            <p class="text-lg text-blue-400 font-medium">
+                Click the button below for a little dose of sunshine.
+            </p>
+        </header>
+
+        <!-- Compliment Display Card -->
+        <div class="bg-blue-100 p-6 sm:p-8 rounded-2xl mb-8 border-4 border-blue-200">
+            <!-- Initial message displayed before the first click -->
+            <p id="compliment-display" class="text-2xl sm:text-3xl text-blue-900 font-bold italic min-h-[5rem] flex items-center justify-center transition-all duration-300 ease-in-out opacity-100 cute-text-shadow">
+                for cameen🐼 yang cuteee asf
+            </p>
+        </div>
+
+        <!-- Action Buttons Container -->
+        <div id="button-container" class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <!-- Correct Action Button -->
+            <button id="compliment-button"
+                class="flex-1 px-8 py-4 bg-blue-600 text-white text-xl font-bold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50">
+                continue because i sayang my bf
+            </button>
+            
+            <!-- Incorrect Action Button - Now moves on click -->
+            <button id="deny-button"
+                class="flex-1 px-8 py-4 bg-red-400 text-white text-xl font-bold rounded-full shadow-lg hover:bg-red-500 transition duration-300 transform hover:shadow-xl hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-red-300 focus:ring-opacity-50">
+                no i dont like him anymoreee
+            </button>
+        </div>
+
+        <!-- Signature/Footer -->
+        <footer id="main-footer" class="mt-10 text-sm text-blue-300">
+            sorryy sbb aku tak tauu harini hari apa.
+        </footer>
+
+    </div>
+
+    <!-- JavaScript for Interactivity and Explosion Effect -->
+    <script>
+        // Updated Compliments List (Plain text)
+        const compliments = [
+            "I love it when you lay your head on my shoulder.", // 1st
+            "I love it when you hold my hand.", // 2nd
+            "I love it when you hug me.", // 3rd
+            "I love it when you look at me with those pretty eyes. They melt me every time.", // 4th
+            "I love it when I’m with you. It’s my favorite place to be.", // 5th
+            "My love language is not quality time... it’s something more specific.", // 6th
+            "My love language is you. 💖" // 7th (Final Statement)
+        ];
+
+        let currentComplimentIndex = -1; // Start before the array
+        const button = document.getElementById('compliment-button');
+        const denyButton = document.getElementById('deny-button');
+        const display = document.getElementById('compliment-display');
+        const footer = document.getElementById('main-footer');
+        const mainCard = document.getElementById('main-card');
+        const initialDisplayText = 'for cameen🐼 yang cuteee asf';
+        const denyButtonOriginalText = 'no i dont like him anymoreee'; // Stored original text
+        let isDenyButtonInitialized = false;
+
+        /**
+         * Triggers a heart/sparkle emoji explosion from the center of the card.
+         */
+        function triggerLoveExplosion() {
+            const explosionContainer = document.body;
+            // Reverted back to hearts and sparkles
+            const emojis = ['💖', '✨', '❤️', '💕', '🥰']; 
+            const count = 30;
+            
+            // Get the center position of the main card for the explosion source
+            const rect = mainCard.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < count; i++) {
+                const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                const particle = document.createElement('span');
+                particle.textContent = emoji;
+                particle.classList.add('emoji-particle');
+
+                // Initial random position slightly scattered around the center
+                const startX = centerX + (Math.random() - 0.5) * 50;
+                const startY = centerY + (Math.random() - 0.5) * 50;
+
+                particle.style.left = `${startX}px`;
+                particle.style.top = `${startY}px`;
+
+                explosionContainer.appendChild(particle);
+
+                // Calculate a far-reaching, random end position (explosion outward)
+                const angle = Math.random() * 2 * Math.PI; // Random angle
+                const distance = Math.random() * 300 + 100; // Distance from center
+                const endX = startX + Math.cos(angle) * distance;
+                const endY = startY + Math.sin(angle) * distance; 
+
+                // Apply the transformation and visibility change after a tiny delay
+                setTimeout(() => {
+                    particle.style.opacity = '1';
+                    // Move to the end position and scale down
+                    particle.style.transform = `translate(${endX - startX}px, ${endY - startY}px) rotate(${Math.random() * 720}deg) scale(0.5)`;
+                    particle.style.opacity = '0';
+                }, 10);
+
+                // Remove the particle after the animation finishes
+                setTimeout(() => {
+                    particle.remove();
+                }, 2000); 
+            }
+        }
+
+        /**
+         * Handles the click on the correct button.
+         */
+        function displayNewCompliment() {
+            // First click handles the intro and explosion
+            if (currentComplimentIndex === -1) {
+                // 1. Trigger the visual effect (Heart/Sparkle Explosion)
+                triggerLoveExplosion();
+
+                // 2. Hide the 'deny' button forever (and revert its positioning if it moved)
+                denyButton.style.display = 'none';
+                denyButton.style.position = 'static'; 
+
+                // 3. Update the main button text for the sequence
+                button.textContent = "Continue the Sweet Message";
+            }
+
+            // Move to the next compliment
+            currentComplimentIndex++;
+            
+            // Check if we have reached the end of the compliments list
+            if (currentComplimentIndex >= compliments.length) {
+                // Final message logic
+                display.textContent = "lambat skit sorryy. now enjoy the rest of your special day okay!";
+                
+                // Hide the button and update the footer
+                button.style.display = 'none';
+                footer.textContent = "suprise sampai sini la tpi! I love you so much cameen🐼! happy girlfriend day!";
+                footer.classList.remove('text-blue-300');
+                footer.classList.add('text-blue-500', 'font-bold', 'text-lg');
+                return;
+            }
+
+            const compliment = compliments[currentComplimentIndex];
+
+            // Fade out the current text
+            display.classList.remove('opacity-100');
+            display.classList.add('opacity-0');
+
+            setTimeout(() => {
+                // Change the text content. We can still use innerHTML even though we are using plain text now.
+                display.innerHTML = compliment;
+                
+                // Fade in the new text
+                display.classList.remove('opacity-0');
+                display.classList.add('opacity-100');
+            }, 300); // Duration matches the transition duration in CSS
+        }
+        
+        /**
+         * Handles the click on the 'deny' button, moving it to a new location.
+         */
+        function handleDenyClick() {
+            if (currentComplimentIndex !== -1) return; // Only allow interaction before the sequence starts
+            
+            // 1. Give visual feedback (brief message) by changing the BUTTON's text
+            denyButton.textContent = "wrong answer"; 
+
+            // 2. Initialize absolute positioning on the first click
+            if (!isDenyButtonInitialized) {
+                // Get the current position before pulling it out of the flex flow
+                const rect = denyButton.getBoundingClientRect();
+                denyButton.style.position = 'absolute';
+                denyButton.style.left = `${rect.left}px`;
+                denyButton.style.top = `${rect.top}px`;
+                isDenyButtonInitialized = true;
+                
+                // Also shrink the button container after the deny button is moved out
+                document.getElementById('button-container').style.justifyContent = 'center';
+            }
+            
+            // 3. Calculate new random position
+            const buttonWidth = denyButton.offsetWidth;
+            const buttonHeight = denyButton.offsetHeight;
+            
+            // Get viewport dimensions, leaving a small margin
+            const margin = 20;
+            const maxW = window.innerWidth - buttonWidth - margin;
+            const maxH = window.innerHeight - buttonHeight - margin;
+            
+            // Generate random positions, ensuring button stays in view and near the center area
+            let newX = Math.floor(Math.random() * maxW);
+            let newY = Math.floor(Math.random() * maxH);
+
+            // Simple check to keep it generally away from the body margins
+            newX = Math.max(margin, newX);
+            newY = Math.max(margin, newY);
+            
+            // 4. Apply the new position
+            denyButton.style.left = `${newX}px`;
+            denyButton.style.top = `${newY}px`;
+            
+            // 5. Briefly change button color to acknowledge the click
+            denyButton.classList.remove('bg-red-400', 'hover:bg-red-500');
+            denyButton.classList.add('bg-red-500');
+
+            // 6. Restore original button text and colors after the jump/flash
+            setTimeout(() => {
+                denyButton.textContent = denyButtonOriginalText; // Restore text
+                denyButton.classList.remove('bg-red-500');
+                denyButton.classList.add('bg-red-400', 'hover:bg-red-500');
+            }, 500); // Wait 0.5 seconds
+        }
+
+        // Event listeners for the buttons
+        button.addEventListener('click', displayNewCompliment);
+        denyButton.addEventListener('click', handleDenyClick);
+
+        // Add initial fade-in transition class to the display area
+        display.classList.add('transition-opacity', 'duration-300', 'opacity-100');
+
+    </script>
+</body>
+</html>
